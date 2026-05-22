@@ -3,14 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Hyrule Index | Search</title>
-
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-  />
+  <title>Hyrule Index | Search Monsters</title>
+  <meta name="description" content="Search the Hyrule monster compendium from The Legend of Zelda: Breath of the Wild." />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
 
   <style>
+    /* ===== FONTS ===== */
     @font-face {
       font-family: "Zelda";
       src: url("Zelda.otf") format("opentype");
@@ -18,197 +16,596 @@
       font-style: normal;
     }
 
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:      #EDC870;
+      --gold-glow: #ffd880;
+      --blue:      #7096ED;
+      --navy:      #0d1b2a;
+      --navy-mid:  #112233;
+      --navy-card: #13243a;
+      --text:      #d4c9b0;
+      --text-muted:#8fa3b8;
+      --border:    rgba(237,200,112,0.25);
+      --glass:     rgba(13,27,42,0.75);
+    }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      background-color: #F4F4F4;
+      background: var(--navy);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(112,150,237,0.12) 0%, transparent 70%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23EDC870' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      font-family: "Zelda", "Cinzel", sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+      background: rgba(10,20,35,0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 24px rgba(0,0,0,0.5);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--gold);
       font-family: "Zelda", sans-serif;
-      color: #111;
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
+      text-shadow: 0 0 18px rgba(237,200,112,0.5);
+      transition: text-shadow 0.3s;
+    }
+    .nav-brand:hover { text-shadow: 0 0 28px rgba(237,200,112,0.9); }
+
+    .nav-brand .triforce {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
     }
 
-    .navbar {
-      background-color: #7096ED !important;
-      border-bottom: 2px solid #EDC870;
-    }
+    .nav-links { display: flex; gap: 0.75rem; }
 
-    .navbar-brand {
-      color: #EDC870 !important;
+    .btn-nav {
+      padding: 0.45rem 1.2rem;
+      border-radius: 6px;
       font-family: "Zelda", sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(237,200,112,0.08);
+      color: var(--gold);
+      text-decoration: none;
+      transition: background 0.2s, box-shadow 0.2s, color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-nav:hover {
+      background: rgba(237,200,112,0.18);
+      box-shadow: 0 0 14px rgba(237,200,112,0.3);
+      color: var(--gold-glow);
+    }
+    .btn-nav.active {
+      background: rgba(237,200,112,0.2);
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(237,200,112,0.4);
     }
 
-    .btn-dark {
-      background-color: #EDC870;
-      border-color: #EDC870;
-      color: #111;
+    /* ===== HERO HEADER ===== */
+    .page-header {
+      padding: 3.5rem 0 2rem;
+      text-align: center;
+      position: relative;
     }
 
-    .btn-dark:hover {
-      background-color: #FFD880;
-      border-color: #FFD880;
+    .page-header .rune-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+    .rune-divider .line { flex: 1; max-width: 120px; height: 1px; background: linear-gradient(to right, transparent, var(--gold)); }
+    .rune-divider .line.right { background: linear-gradient(to left, transparent, var(--gold)); }
+
+    .page-header h1 {
+      font-family: "Zelda", "Cinzel", sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-shadow: 0 0 30px rgba(237,200,112,0.45), 0 2px 8px rgba(0,0,0,0.6);
+      margin-bottom: 0.5rem;
     }
 
-    h1.display-3 {
-      color: #EDC870;
+    .page-header p {
+      font-family: "Crimson Text", serif;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      font-style: italic;
+      letter-spacing: 0.04em;
+    }
+
+    /* ===== SEARCH BAR ===== */
+    .search-wrapper {
+      max-width: 680px;
+      margin: 2rem auto 3rem;
+      padding: 0 1.5rem;
+      position: relative;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: rgba(17,34,51,0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.4), 0 0 0 1px rgba(237,200,112,0);
+      transition: box-shadow 0.3s, border-color 0.3s;
+    }
+    .search-box:focus-within {
+      border-color: rgba(237,200,112,0.6);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.4), 0 0 0 3px rgba(237,200,112,0.12);
+    }
+
+    .search-icon {
+      padding: 0 1rem 0 1.2rem;
+      color: var(--gold);
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+
+    #searchTerm {
+      flex: 1;
+      padding: 0.9rem 0;
+      background: transparent;
+      border: none;
+      outline: none;
       font-family: "Zelda", sans-serif;
+      font-size: 1rem;
+      color: var(--text);
+      letter-spacing: 0.04em;
     }
+    #searchTerm::placeholder { color: var(--text-muted); font-family: "Cinzel", sans-serif; font-size: 0.9rem; }
+
+    #searchBtn {
+      margin: 6px;
+      padding: 0.6rem 1.5rem;
+      background: linear-gradient(135deg, #EDC870, #c9a54a);
+      border: none;
+      border-radius: 8px;
+      color: #0d1b2a;
+      font-family: "Zelda", sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+    #searchBtn:hover {
+      background: linear-gradient(135deg, #ffd880, #EDC870);
+      box-shadow: 0 0 18px rgba(237,200,112,0.5);
+    }
+    #searchBtn:active { transform: scale(0.97); }
+
+    /* ===== RESULTS AREA ===== */
+    #results-info {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-family: "Cinzel", sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      min-height: 1.4em;
+    }
+    #results-info span { color: var(--gold); }
+
+    main { padding: 0 1.5rem 5rem; }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    @media (min-width: 560px)  { .card-grid { grid-template-columns: repeat(2, 1fr); gap: 1.2rem; } }
+    @media (min-width: 768px)  { .card-grid { grid-template-columns: repeat(3, 1fr); gap: 1.4rem; } }
+    @media (min-width: 1024px) { .card-grid { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; } }
 
     /* ===== CARD ===== */
     .card {
       position: relative;
-      border: 1px solid #7096ED;
+      border-radius: 16px;
+      height: 300px;
       overflow: hidden;
-      border-radius: 20px;
-      height: 320px;
       cursor: pointer;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-      background-color: #fff;
-      transition: transform 0.2s, box-shadow 0.2s;
+      -webkit-tap-highlight-color: transparent;
+      background: var(--navy-card);
+      border: 1px solid rgba(112,150,237,0.2);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      transition: box-shadow 0.3s, border-color 0.3s;
+      user-select: none;
+    }
+    @media (hover: hover) {
+      .card:hover {
+        box-shadow: 0 14px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(237,200,112,0.25);
+        border-color: rgba(237,200,112,0.3);
+      }
+    }
+    .card.flipped {
+      border-color: rgba(237,200,112,0.55);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.5), 0 0 0 2px rgba(237,200,112,0.3);
     }
 
-    .card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-    }
-
-    .imgcontainer {
+    /* Image layer (top, slides up only on .flipped = click/tap) */
+    .card-img-layer {
       position: absolute;
       inset: 0;
-      border-radius: 20px;
-      overflow: hidden;
-      transition: transform 0.45s cubic-bezier(.2,.9,.2,1);
       z-index: 3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      transition: transform 0.48s cubic-bezier(.2,.9,.2,1);
+    }
+    .card.flipped .card-img-layer {
+      transform: translateY(-105%);
     }
 
-    .card:hover .imgcontainer {
-      transform: translateY(-110%);
-    }
-
-    .imgcontainer img {
+    .card-img-layer img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .info-face {
+    /* Gradient overlay on image */
+    .card-img-layer::after {
+      content: "";
       position: absolute;
       inset: 0;
-      padding: 22px;
-      background: white;
+      background: linear-gradient(to top, rgba(10,20,35,0.75) 0%, transparent 55%);
+    }
+
+    /* Monster name shown at bottom of image face */
+    .card-img-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      padding: 0.8rem 0.9rem 0.7rem;
+      transition: opacity 0.3s;
+    }
+    .card.flipped .card-img-label { opacity: 0; }
+
+    /* Tap-to-reveal badge */
+    .tap-hint {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 5;
+      background: rgba(13,27,42,0.7);
+      border: 1px solid rgba(237,200,112,0.3);
+      border-radius: 20px;
+      padding: 3px 9px;
+      font-family: "Cinzel", sans-serif;
+      font-size: 0.6rem;
+      color: var(--gold);
+      letter-spacing: 0.07em;
+      opacity: 0.85;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .card.flipped .tap-hint { opacity: 0; }
+    .card-img-label h2 {
+      font-family: "Zelda", "Cinzel", sans-serif;
+      font-size: 1rem;
+      color: var(--gold);
+      text-transform: capitalize;
+      letter-spacing: 0.06em;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.8);
+      margin: 0;
+    }
+    .card-img-label .loc-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-family: "Cinzel", sans-serif;
+      font-size: 0.7rem;
+      color: #a0bce0;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Info face (behind) */
+    .card-info-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      padding: 1.4rem;
+      background: linear-gradient(160deg, #13243a 0%, #0a1624 100%);
       display: flex;
       flex-direction: column;
       justify-content: center;
+      gap: 0.6rem;
     }
 
-    .info-face h1 {
-      font-size: 1.3rem;
+    .card-info-layer .monster-name {
+      font-family: "Zelda", "Cinzel", sans-serif;
+      font-size: 1.1rem;
+      color: var(--gold);
       text-transform: capitalize;
-      font-family: "Zelda", sans-serif;
-      color: #EDC870;
-      margin: 0;
+      letter-spacing: 0.06em;
+      text-shadow: 0 0 12px rgba(237,200,112,0.4);
     }
 
-    .info-face small {
-      color: #7096ED;
-      font-weight: 700;
-      margin-bottom: 8px;
-      display: block;
+    .card-info-layer .location-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: "Cinzel", sans-serif;
+      font-size: 0.72rem;
+      color: var(--blue);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
-    .info-face p {
-      font-size: 0.9rem;
-      line-height: 1.4;
-      color: #333;
+    .card-info-layer .desc {
+      font-family: "Crimson Text", serif;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #b8cad8;
+      display: -webkit-box;
+      -webkit-line-clamp: 6;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
-    .card:hover .img-face,
-    .card.active .img-face {
-      transform: translateY(-110%);
+    /* Rune corner decoration */
+    .card-info-layer::before {
+      content: "◈";
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      color: rgba(237,200,112,0.2);
+      font-size: 1.8rem;
     }
 
-    .d-flex .btn-dark {
-      margin: 0 5px;
+    /* ===== EMPTY STATE ===== */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 5rem 1rem;
+    }
+    .empty-state .rune-icon { font-size: 3rem; color: var(--border); margin-bottom: 1rem; }
+    .empty-state h3 {
+      font-family: "Cinzel", sans-serif;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+    .empty-state p { font-family: "Crimson Text", serif; color: var(--text-muted); font-style: italic; }
+
+    /* ===== LOADING STATE ===== */
+    .loading-state {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 5rem 1rem;
+      gap: 1.2rem;
+    }
+    .triforce-spinner {
+      width: 48px;
+      height: 48px;
+      animation: spin 1.4s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-state p { font-family: "Cinzel", sans-serif; font-size: 0.85rem; color: var(--text-muted); letter-spacing: 0.1em; }
+
+    /* ===== INITIAL (no search yet) ===== */
+    .hint-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem 1rem;
+    }
+    .hint-state .big-rune { font-size: 4rem; color: rgba(237,200,112,0.12); margin-bottom: 1.2rem; display: block; }
+    .hint-state p { font-family: "Crimson Text", serif; font-size: 1.1rem; color: var(--text-muted); font-style: italic; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-family: "Cinzel", sans-serif;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
     }
 
-    .search-input {
-      flex: 1;
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 480px) {
+      nav { padding: 0 0.75rem; height: 56px; }
+      .nav-brand { font-size: 1rem; gap: 6px; }
+      .nav-brand .triforce { width: 22px; height: 22px; }
+      .btn-nav { padding: 0.4rem 0.75rem; font-size: 0.75rem; }
+      .btn-nav svg { display: none; }
+      .page-header { padding: 2rem 0 1.2rem; }
+      .page-header h1 { font-size: 1.7rem; letter-spacing: 0.08em; }
+      .page-header p { font-size: 0.9rem; padding: 0 1rem; }
+      .search-wrapper { margin: 1.2rem auto 2rem; }
+      #searchBtn { padding: 0.6rem 1rem; font-size: 0.8rem; }
+      main { padding: 0 0.75rem 4rem; }
+      .card { height: 260px; border-radius: 12px; }
+      .card-img-label h2 { font-size: 0.85rem; }
+      .card-info-layer { padding: 1rem; }
+      .card-info-layer .monster-name { font-size: 0.95rem; }
+      .card-info-layer .desc { font-size: 0.82rem; -webkit-line-clamp: 5; }
     }
   </style>
 </head>
-
 <body>
-  <nav class="navbar navbar-expand-lg shadow-sm">
-    <div class="container-fluid">
-      <a class="navbar-brand" href="index.html">
-        <h1>ZeldaDB</h1>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a class="nav-brand" href="index.html">
+      <!-- Triforce SVG -->
+      <svg class="triforce" viewBox="0 0 100 87" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="50,0 100,87 0,87" fill="none" stroke="#EDC870" stroke-width="5"/>
+        <polygon points="50,29 75,72.5 25,72.5" fill="#EDC870"/>
+      </svg>
+      ZeldaDB
+    </a>
+    <div class="nav-links">
+      <a class="btn-nav" href="index.html">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Gallery
       </a>
-      <button class="btn btn-dark" onclick="location.href='index.html'">Gallery</button>
+      <a class="btn-nav active" href="search.html">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Search
+      </a>
     </div>
   </nav>
 
-  <div class="container mt-5">
-    <div class="row mb-4">
-      <div class="col-md-6">
-        <h1 class="display-3">Search</h1>
-      </div>
-      <div class="col-md-6 d-flex align-items-center">
-        <input
-          id="searchTerm"
-          class="form-control me-2 search-input"
-          type="text"
-          placeholder="Zelda BOTW Monster Name"
-        />
-        <button class="btn btn-dark" onclick="searchItem()">Search</button>
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="rune-divider">
+      <div class="line"></div>
+      <svg width="36" height="22" viewBox="0 0 60 36" fill="#EDC870" opacity="0.7">
+        <polygon points="30,0 60,36 0,36"/>
+        <polygon points="30,12 45,36 15,36" fill="#0d1b2a"/>
+      </svg>
+      <div class="line right"></div>
+    </div>
+    <h1>Monster Search</h1>
+    <p>Seek the creatures that roam the wilds of Hyrule</p>
+  </header>
+
+  <!-- SEARCH BAR -->
+  <div class="search-wrapper">
+    <div class="search-box">
+      <span class="search-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </span>
+      <input
+        id="searchTerm"
+        type="text"
+        placeholder="Enter monster name…"
+        autocomplete="off"
+        onkeydown="if(event.key==='Enter') searchItem()"
+      />
+      <button id="searchBtn" onclick="searchItem()">Search</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <main>
+    <p id="results-info"></p>
+    <div class="card-grid" id="cardContainer">
+      <!-- Initial hint -->
+      <div class="hint-state">
+        <span class="big-rune">⚔</span>
+        <p>Enter a monster name above to begin your search across Hyrule's compendium.</p>
       </div>
     </div>
+  </main>
 
-    <div class="row g-4" id="cardContainer"></div>
-  </div>
+  <footer>
+    &copy; 2024 ZeldaDB &nbsp;·&nbsp; Fan project. The Legend of Zelda is a trademark of Nintendo.
+  </footer>
 
   <script>
     const cardContainer = document.getElementById("cardContainer");
+    const resultsInfo   = document.getElementById("results-info");
+
+    function showLoading() {
+      resultsInfo.innerHTML = "";
+      cardContainer.innerHTML = `
+        <div class="loading-state">
+          <svg class="triforce-spinner" viewBox="0 0 100 87" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="50,0 100,87 0,87" fill="none" stroke="#EDC870" stroke-width="6"/>
+            <polygon points="50,29 75,72.5 25,72.5" fill="#EDC870"/>
+          </svg>
+          <p>Searching the compendium…</p>
+        </div>`;
+    }
 
     async function loadZeldaData(query) {
-      cardContainer.innerHTML = "";
+      showLoading();
+      try {
+        const res = await fetch(
+          "https://botw-compendium.herokuapp.com/api/v3/compendium/category/monsters"
+        );
+        const { data } = await res.json();
 
-      const res = await fetch(
-        "https://botw-compendium.herokuapp.com/api/v3/compendium/category/monsters"
-      );
-      const { data } = await res.json();
+        const filtered = data.filter(m =>
+          m.name.toLowerCase().includes(query.toLowerCase())
+        );
 
-      const filtered = data.filter(m =>
-        m.name.toLowerCase().includes(query.toLowerCase())
-      );
-
-      if (filtered.length === 0) {
-        cardContainer.innerHTML = `
-          <div class="col-12 text-center mt-5">
-            <h3>No monsters found.</h3>
-          </div>
-        `;
-      } else {
-        filtered.forEach(m => {
-          cardContainer.innerHTML += `
-            <div class="col-6 col-md-4 col-lg-3">
-              <div class="card" onclick="this.classList.toggle('active')">
-                <div class="info-face">
-                  <h1>${m.name}</h1>
-                  <small>${m.common_locations ? m.common_locations[0] : "Hyrule"}</small>
-                  <p>${m.description}</p>
+        if (filtered.length === 0) {
+          resultsInfo.innerHTML = `No results for <span>"${query}"</span>`;
+          cardContainer.innerHTML = `
+            <div class="empty-state">
+              <div class="rune-icon">⚔</div>
+              <h3>No monsters found</h3>
+              <p>No creature matching "<em>${query}</em>" was discovered in the compendium.</p>
+            </div>`;
+        } else {
+          resultsInfo.innerHTML = `Found <span>${filtered.length}</span> monster${filtered.length !== 1 ? 's' : ''} matching <span>"${query}"</span>`;
+          cardContainer.innerHTML = filtered.map(m => `
+            <div class="card" onclick="this.classList.toggle('flipped')" title="${m.name}">
+              <div class="card-info-layer">
+                <div class="monster-name">${m.name}</div>
+                <div class="location-tag">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                  ${m.common_locations ? m.common_locations[0] : "Hyrule"}
                 </div>
-                <div class="imgcontainer">
-                  <img src="${m.image}" alt="${m.name}">
+                <p class="desc">${m.description}</p>
+              </div>
+              <div class="card-img-layer">
+                <img src="${m.image}" alt="${m.name}" loading="lazy" />
+                <div class="card-img-label">
+                  <h2>${m.name}</h2>
+                  <span class="loc-badge">📍 ${m.common_locations ? m.common_locations[0] : "Hyrule"}</span>
                 </div>
+                <div class="tap-hint">TAP TO REVEAL</div>
               </div>
             </div>
-          `;
-        });
+          `).join("");
+        }
+      } catch (err) {
+        resultsInfo.innerHTML = "";
+        cardContainer.innerHTML = `
+          <div class="empty-state">
+            <div class="rune-icon">⚠</div>
+            <h3>Connection failed</h3>
+            <p>Could not reach the Hyrule compendium. Check your connection and try again.</p>
+          </div>`;
       }
     }
 
     function searchItem() {
-      const query = document.getElementById("searchTerm").value;
+      const query = document.getElementById("searchTerm").value.trim();
       if (query) loadZeldaData(query);
     }
   </script>

@@ -1,204 +1,801 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Hyrule Index</title>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hyrule Index | Monster Gallery</title>
+  <meta name="description" content="Browse the complete Hyrule monster compendium from The Legend of Zelda: Breath of the Wild." />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
 
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
+  <style>
+    /* ===== FONTS ===== */
+    @font-face {
+      font-family: "Zelda";
+      src: url("Zelda.otf") format("opentype");
+      font-weight: normal;
+      font-style: normal;
+    }
 
-    <style>
-      @font-face {
-        font-family: "Zelda";
-        src: url("Zelda.otf") format("opentype");
-        font-weight: normal;
-        font-style: normal;
-      }
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-      body {
-        background: #f4f4f4;
-        font-family: "Zelda", sans-serif;
-        color: #111;
-      }
+    :root {
+      --gold:      #EDC870;
+      --gold-glow: #ffd880;
+      --blue:      #7096ED;
+      --navy:      #0d1b2a;
+      --navy-mid:  #112233;
+      --navy-card: #13243a;
+      --text:      #d4c9b0;
+      --text-muted:#8fa3b8;
+      --border:    rgba(237,200,112,0.25);
+    }
 
-      .navbar {
-        background-color: #7096ed !important;
-        border-bottom: 2px solid #edc870;
-      }
+    html { scroll-behavior: smooth; }
 
-      .navbar-brand {
-        color: #edc870 !important;
-        font-family: "Zelda", sans-serif;
-      }
+    body {
+      background: var(--navy);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(112,150,237,0.12) 0%, transparent 70%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23EDC870' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      font-family: "Zelda", "Cinzel", sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+    }
 
-      .btn-outline-dark {
-        background-color: #edc870;
-        border-color: #edc870;
-        color: #111;
-      }
+    /* ===== NAVBAR ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+      background: #0b1623;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 24px rgba(0,0,0,0.5);
+    }
 
-      .btn-outline-dark:hover {
-        background-color: #ffd880;
-        border-color: #ffd880;
-      }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--gold);
+      font-family: "Zelda", sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
+      text-shadow: 0 0 18px rgba(237,200,112,0.5);
+      transition: text-shadow 0.3s;
+    }
+    .nav-brand:hover { text-shadow: 0 0 28px rgba(237,200,112,0.9); }
+    .nav-brand .triforce { width: 28px; height: 28px; flex-shrink: 0; }
 
-      h1.display-3 {
-        color: #7096ed;
-        font-family: "Zelda", sans-serif;
-      }
+    .nav-links { display: flex; gap: 0.75rem; }
 
-      .card {
-        position: relative;
-        border: 1px solid #7096ed;
-        overflow: hidden;
-        border-radius: 20px;
-        height: 420px;
-        cursor: pointer;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-        background-color: #fff;
-        transition: transform 0.2s, box-shadow 0.2s;
-      }
+    .btn-nav {
+      padding: 0.45rem 1.2rem;
+      border-radius: 6px;
+      font-family: "Zelda", sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(237,200,112,0.08);
+      color: var(--gold);
+      text-decoration: none;
+      transition: background 0.2s, box-shadow 0.2s, color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-nav:hover {
+      background: rgba(237,200,112,0.18);
+      box-shadow: 0 0 14px rgba(237,200,112,0.3);
+      color: var(--gold-glow);
+    }
+    .btn-nav.active {
+      background: rgba(237,200,112,0.2);
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(237,200,112,0.4);
+    }
 
-      .card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-      }
+    /* ===== PAGE HEADER ===== */
+    .page-header {
+      padding: 3.5rem 0 2.5rem;
+      text-align: center;
+    }
+    .rune-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+    .rune-divider .line { flex: 1; max-width: 140px; height: 1px; background: linear-gradient(to right, transparent, var(--gold)); }
+    .rune-divider .line.right { background: linear-gradient(to left, transparent, var(--gold)); }
+    .page-header h1 {
+      font-family: "Zelda", "Cinzel", sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-shadow: 0 0 30px rgba(237,200,112,0.45), 0 2px 8px rgba(0,0,0,0.6);
+      margin-bottom: 0.5rem;
+    }
+    .page-header p {
+      font-family: "Crimson Text", serif;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
 
-      .img-face {
-        position: absolute;
-        inset: 0;
-        z-index: 2;
-        transition: transform 0.45s ease;
-      }
+    /* ===== MAIN CONTENT ===== */
+    main {
+      padding: 0 1.5rem 3rem;
+    }
 
-      .img-face img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
+    /* ===== CARD GRID ===== */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      max-width: 1300px;
+      margin: 0 auto 2.5rem;
+    }
+    @media (min-width: 560px)  { .card-grid { grid-template-columns: repeat(2, 1fr); gap: 1.2rem; } }
+    @media (min-width: 768px)  { .card-grid { grid-template-columns: repeat(3, 1fr); gap: 1.4rem; } }
+    @media (min-width: 1024px) { .card-grid { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; } }
+    @media (min-width: 1280px) { .card-grid { grid-template-columns: repeat(5, 1fr); } }
 
-      .info-face {
-        position: absolute;
-        inset: 0;
-        padding: 22px;
-        background: white;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
+    /* ===== CARD ===== */
+    .card {
+      position: relative;
+      border-radius: 16px;
+      height: 300px;
+      overflow: hidden;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      background: var(--navy-card);
+      border: 1px solid rgba(112,150,237,0.2);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      user-select: none;
+      contain: layout style paint;
+      will-change: transform;
+      transform: translateZ(0);
+    }
+    /* Hover/flipped glow via pseudo-element (GPU-composited opacity) */
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 16px;
+      border: 2px solid rgba(237,200,112,0.4);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.5), 0 0 18px rgba(237,200,112,0.15);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 10;
+    }
+    @media (hover: hover) {
+      .card:hover::after { opacity: 0.7; }
+    }
+    .card.flipped::after { opacity: 1; }
+    .card.flipped {
+      border-color: rgba(237,200,112,0.55);
+    }
 
-      .info-face h1 {
-        font-size: 2rem;
-        text-transform: capitalize;
-        font-family: "Zelda", sans-serif;
-        color: #edc870;
-      }
+    /* Image layer — slides up only on .flipped (click/tap) */
+    .card-img-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      will-change: transform;
+      transform: translateZ(0);
+      transition: transform 0.48s cubic-bezier(.2,.9,.2,1);
+    }
+    .card.flipped .card-img-layer { transform: translateY(-105%); }
 
-      .info-face small {
-        color: #7096ed;
-        font-size: 1.4rem;
-        margin-bottom: 8px;
-        font-weight: 700;
-      }
+    .card-img-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-img-layer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,20,35,0.8) 0%, transparent 55%);
+    }
 
-      .info-face p {
-        font-size: 0.9rem;
-        line-height: 1.4;
-        color: #333;
-      }
+    /* Name label on image */
+    .card-img-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      padding: 0.8rem 0.9rem 0.7rem;
+      transition: opacity 0.3s;
+    }
+    .card.flipped .card-img-label { opacity: 0; }
 
-      .card:hover .img-face,
-      .card.active .img-face {
-        transform: translateY(-110%);
-      }
+    /* Tap-to-reveal badge */
+    .tap-hint {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 5;
+      background: rgba(13,27,42,0.7);
+      border: 1px solid rgba(237,200,112,0.3);
+      border-radius: 20px;
+      padding: 3px 9px;
+      font-family: "Cinzel", sans-serif;
+      font-size: 0.6rem;
+      color: var(--gold);
+      letter-spacing: 0.07em;
+      opacity: 0.85;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .card.flipped .tap-hint { opacity: 0; }
+    .card-img-label h2 {
+      font-family: "Zelda", "Cinzel", sans-serif;
+      font-size: 1rem;
+      color: var(--gold);
+      text-transform: capitalize;
+      letter-spacing: 0.06em;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.8);
+      margin: 0;
+    }
+    .card-img-label .loc-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-family: "Cinzel", sans-serif;
+      font-size: 0.7rem;
+      color: #a0bce0;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
 
-      .d-flex .btn-dark {
-        margin: 0 5px;
-      }
-    </style>
-  </head>
+    /* Info face */
+    .card-info-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      padding: 1.4rem;
+      background: linear-gradient(160deg, #13243a 0%, #0a1624 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+    .card-info-layer .monster-name {
+      font-family: "Zelda", "Cinzel", sans-serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      text-transform: capitalize;
+      letter-spacing: 0.06em;
+      text-shadow: 0 0 12px rgba(237,200,112,0.4);
+    }
+    .card-info-layer .location-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: "Cinzel", sans-serif;
+      font-size: 0.72rem;
+      color: var(--blue);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .card-info-layer .desc {
+      font-family: "Crimson Text", serif;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #b8cad8;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-info-layer .btn-read-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+      padding: 0.3rem 0.8rem;
+      border: 1px solid rgba(237,200,112,0.35);
+      border-radius: 6px;
+      background: rgba(237,200,112,0.1);
+      color: var(--gold);
+      font-family: "Cinzel", sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s, box-shadow 0.25s, transform 0.15s;
+      -webkit-tap-highlight-color: transparent;
+      align-self: flex-start;
+    }
+    .btn-read-more:hover {
+      background: rgba(237,200,112,0.22);
+      box-shadow: 0 0 14px rgba(237,200,112,0.35);
+    }
+    .btn-read-more:active { transform: scale(0.95); }
+    .card-info-layer::before {
+      content: "◈";
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      color: rgba(237,200,112,0.2);
+      font-size: 1.8rem;
+    }
 
-  <body>
-    <nav class="navbar navbar-expand-lg shadow-sm">
-      <div class="container-fluid">
-        <a class="navbar-brand" href="index.html">
-            <h1>ZeldaDB</h1></a>
-        <button
-          class="btn btn-outline-dark"
-          onclick="location.href='search.html'"
-        >
-          Search
-        </button>
-      </div>
-    </nav>
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5,12,22,0.92);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+      padding: 1.5rem;
+      will-change: opacity;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: linear-gradient(165deg, #162a44 0%, #0c1a2c 50%, #111e30 100%);
+      border: 1px solid rgba(237,200,112,0.35);
+      border-radius: 20px;
+      box-shadow:
+        0 24px 80px rgba(0,0,0,0.7),
+        0 0 60px rgba(237,200,112,0.08),
+        inset 0 1px 0 rgba(237,200,112,0.12);
+      transform: translateY(30px) scale(0.96);
+      transition: transform 0.4s cubic-bezier(.2,.9,.2,1);
+    }
+    .modal-overlay.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+    .modal-card::-webkit-scrollbar { width: 6px; }
+    .modal-card::-webkit-scrollbar-track { background: transparent; }
+    .modal-card::-webkit-scrollbar-thumb { background: rgba(237,200,112,0.25); border-radius: 3px; }
 
-    <div class="container mt-5">
-      <h1 class="display-3 mb-5" style=" color: #edc870">Monster Gallery</h1>
+    .modal-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 260px;
+      overflow: hidden;
+      border-radius: 20px 20px 0 0;
+    }
+    .modal-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .modal-img-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, #0c1a2c 0%, transparent 60%);
+    }
 
-      <div class="row g-4" id="cardContainer"></div>
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 10;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(237,200,112,0.4);
+      background: rgba(13,27,42,0.9);
+      color: var(--gold);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .modal-close:hover {
+      background: rgba(237,200,112,0.25);
+    }
+    .modal-close:active { transform: scale(0.9); }
 
-      <div class="d-flex justify-content-center my-5">
-        <button class="btn btn-dark me-2" onclick="prevPage()">Previous</button>
-        <button class="btn btn-dark" onclick="nextPage()">Next</button>
+    .modal-body {
+      padding: 1.6rem 1.8rem 2rem;
+    }
+    .modal-body .modal-id {
+      font-family: "Cinzel", sans-serif;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+    .modal-body .modal-name {
+      font-family: "Zelda", "Cinzel", sans-serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      text-transform: capitalize;
+      letter-spacing: 0.08em;
+      text-shadow: 0 0 18px rgba(237,200,112,0.35);
+      margin-bottom: 1rem;
+    }
+    .modal-body .modal-divider {
+      height: 1px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      margin-bottom: 1rem;
+      opacity: 0.3;
+    }
+    .modal-body .modal-desc {
+      font-family: "Crimson Text", serif;
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: #c8d6e0;
+      margin-bottom: 1.4rem;
+    }
+
+    .modal-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .modal-meta-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .modal-meta-label {
+      font-family: "Cinzel", sans-serif;
+      font-size: 0.65rem;
+      color: var(--gold);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .modal-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .modal-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      font-family: "Cinzel", sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+    }
+    .modal-tag.location {
+      background: rgba(112,150,237,0.12);
+      border: 1px solid rgba(112,150,237,0.25);
+      color: var(--blue);
+    }
+    .modal-tag.drop {
+      background: rgba(130,220,170,0.1);
+      border: 1px solid rgba(130,220,170,0.22);
+      color: #82dcaa;
+    }
+
+    @media (max-width: 480px) {
+      .modal-card { max-width: 100%; border-radius: 16px; }
+      .modal-img-wrap { height: 200px; border-radius: 16px 16px 0 0; }
+      .modal-body { padding: 1.2rem 1.3rem 1.6rem; }
+      .modal-body .modal-name { font-size: 1.3rem; }
+      .card-info-layer .desc { -webkit-line-clamp: 3; }
+    }
+
+    /* ===== PAGINATION ===== */
+    .pagination-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-page {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.75rem 1.6rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: rgba(237,200,112,0.07);
+      color: var(--gold);
+      font-family: "Zelda", sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      min-height: 48px; /* touch target */
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+    }
+    .btn-page:hover {
+      background: rgba(237,200,112,0.18);
+      box-shadow: 0 0 16px rgba(237,200,112,0.3);
+    }
+    .btn-page:active { transform: scale(0.97); }
+    .btn-page:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    #pageIndicator {
+      font-family: "Cinzel", sans-serif;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      min-width: 80px;
+      text-align: center;
+    }
+    #pageIndicator span { color: var(--gold); }
+
+    /* ===== LOADING ===== */
+    .loading-state {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6rem 1rem;
+      gap: 1.2rem;
+    }
+    .triforce-spinner { width: 52px; height: 52px; animation: spin 1.4s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-state p { font-family: "Cinzel", sans-serif; font-size: 0.85rem; color: var(--text-muted); letter-spacing: 0.1em; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-family: "Cinzel", sans-serif;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 480px) {
+      nav { padding: 0 0.75rem; height: 56px; }
+      .nav-brand { font-size: 1rem; gap: 6px; }
+      .nav-brand .triforce { width: 22px; height: 22px; }
+      .btn-nav { padding: 0.4rem 0.75rem; font-size: 0.75rem; }
+      .btn-nav svg { display: none; }
+      .page-header { padding: 2rem 0 1.5rem; }
+      .page-header h1 { font-size: 1.7rem; letter-spacing: 0.08em; }
+      .page-header p { font-size: 0.9rem; padding: 0 1rem; }
+      main { padding: 0 0.75rem 3rem; }
+      .card { height: 260px; border-radius: 12px; }
+      .card-img-label h2 { font-size: 0.85rem; }
+      .card-info-layer { padding: 1rem; }
+      .card-info-layer .monster-name { font-size: 0.95rem; }
+      .card-info-layer .desc { font-size: 0.82rem; -webkit-line-clamp: 5; }
+      .btn-page { padding: 0.65rem 1.1rem; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a class="nav-brand" href="index.html">
+      <svg class="triforce" viewBox="0 0 100 87" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="50,0 100,87 0,87" fill="none" stroke="#EDC870" stroke-width="5"/>
+        <polygon points="50,29 75,72.5 25,72.5" fill="#EDC870"/>
+      </svg>
+      ZeldaDB
+    </a>
+    <div class="nav-links">
+      <a class="btn-nav active" href="index.html">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Gallery
+      </a>
+      <a class="btn-nav" href="search.html">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Search
+      </a>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="rune-divider">
+      <div class="line"></div>
+      <svg width="36" height="22" viewBox="0 0 60 36" fill="#EDC870" opacity="0.7">
+        <polygon points="30,0 60,36 0,36"/>
+        <polygon points="30,12 45,36 15,36" fill="#0d1b2a"/>
+      </svg>
+      <div class="line right"></div>
+    </div>
+    <h1>Monster Gallery</h1>
+    <p>Catalogued creatures of Hyrule, Lurelin, and beyond</p>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <div class="card-grid" id="cardContainer">
+      <div class="loading-state">
+        <svg class="triforce-spinner" viewBox="0 0 100 87" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="50,0 100,87 0,87" fill="none" stroke="#EDC870" stroke-width="6"/>
+          <polygon points="50,29 75,72.5 25,72.5" fill="#EDC870"/>
+        </svg>
+        <p>Loading the compendium…</p>
       </div>
     </div>
 
-    <script>
-      let page = 1;
-      const pageSize = 12;
-
-      const load = async () => {
-        const res = await fetch(
-          "https://botw-compendium.herokuapp.com/api/v3/compendium/category/monsters"
-        );
-        const { data } = await res.json();
-
-        const start = (page - 1) * pageSize;
-        const items = data.slice(start, start + pageSize);
-
-        document.getElementById("cardContainer").innerHTML = items
-          .map(
-            (m) => `
-    <div class="col-6 col-md-4 col-lg-3">
-      <div class="card" onclick="this.classList.toggle('active')">
-
-        <div class="info-face">
-          <h1>${m.name}</h1>
-          <small>${
-            m.common_locations ? m.common_locations[0] : "Hyrule"
-          }</small>
-          <p>${m.description}</p>
-        </div>
-
-        <div class="img-face">
-          <img src="${m.image}" alt="${m.name}">
-        </div>
-
-      </div>
+    <div class="pagination-row">
+      <button class="btn-page" id="prevBtn" onclick="prevPage()" disabled>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        Previous
+      </button>
+      <span id="pageIndicator">Page <span id="pageNum">1</span></span>
+      <button class="btn-page" id="nextBtn" onclick="nextPage()">
+        Next
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
     </div>
-  `
-          )
-          .join("");
+  </main>
 
-        window.scrollTo(0, 0);
-      };
+  <!-- MODAL OVERLAY -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
 
-      function nextPage() {
-        page++;
-        load();
-      }
+  <footer>
+    &copy; 2024 ZeldaDB &nbsp;·&nbsp; Fan project. The Legend of Zelda is a trademark of Nintendo.
+  </footer>
 
-      function prevPage() {
-        if (page > 1) {
-          page--;
-          load();
+  <script>
+    let page = 1;
+    const pageSize = 12;
+    let allData = null;
+
+    const cardContainer = document.getElementById("cardContainer");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const pageNum = document.getElementById("pageNum");
+
+    function renderPage(data) {
+      const start = (page - 1) * pageSize;
+      const items = data.slice(start, start + pageSize);
+      const totalPages = Math.ceil(data.length / pageSize);
+
+      cardContainer.innerHTML = items.map((m, i) => `
+        <div class="card" onclick="this.classList.toggle('flipped')" title="${m.name}">
+          <div class="card-info-layer">
+            <div class="monster-name">${m.name}</div>
+            <div class="location-tag">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              ${m.common_locations ? m.common_locations[0] : "Hyrule"}
+            </div>
+            <p class="desc">${m.description}</p>
+            <button class="btn-read-more" onclick="event.stopPropagation(); openModal(${start + i})">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              Read More
+            </button>
+          </div>
+          <div class="card-img-layer">
+            <img src="${m.image}" alt="${m.name}" loading="lazy" />
+            <div class="card-img-label">
+              <h2>${m.name}</h2>
+              <span class="loc-badge"> ${m.common_locations ? m.common_locations[0] : "Hyrule"}</span>
+            </div>
+            <div class="tap-hint">TAP TO REVEAL</div>
+          </div>
+        </div>
+      `).join("");
+
+      pageNum.textContent = page;
+      prevBtn.disabled = page <= 1;
+      nextBtn.disabled = page >= totalPages;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    const load = async () => {
+      if (!allData) {
+        try {
+          const res = await fetch(
+            "https://botw-compendium.herokuapp.com/api/v3/compendium/category/monsters"
+          );
+          const { data } = await res.json();
+          allData = data;
+        } catch {
+          cardContainer.innerHTML = `
+            <div class="loading-state">
+              <p>⚠ Failed to load compendium. Please refresh.</p>
+            </div>`;
+          return;
         }
       }
+      renderPage(allData);
+    };
 
-      load();
-    </script>
-  </body>
+    function nextPage() { page++; load(); }
+    function prevPage() { if (page > 1) { page--; load(); } }
+
+    /* ===== MODAL LOGIC ===== */
+    function openModal(index) {
+      const m = allData[index];
+      if (!m) return;
+
+      const locations = m.common_locations && m.common_locations.length
+        ? m.common_locations.map(l => `
+            <span class="modal-tag location">
+              <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              ${l}
+            </span>`).join("")
+        : '<span class="modal-tag location">Hyrule</span>';
+
+      const drops = m.drops && m.drops.length
+        ? m.drops.map(d => `<span class="modal-tag drop">◆ ${d}</span>`).join("")
+        : '<span class="modal-tag drop" style="opacity:0.5">None recorded</span>';
+
+      document.getElementById("modalOverlay").innerHTML = `
+        <div class="modal-card" onclick="event.stopPropagation()">
+          <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+          <div class="modal-img-wrap">
+            <img src="${m.image}" alt="${m.name}" />
+          </div>
+          <div class="modal-body">
+            <div class="modal-id">Compendium Entry #${m.id}</div>
+            <div class="modal-name">${m.name}</div>
+            <div class="modal-divider"></div>
+            <p class="modal-desc">${m.description}</p>
+            <div class="modal-meta">
+              <div class="modal-meta-section">
+                <span class="modal-meta-label">Common Locations</span>
+                <div class="modal-meta-tags">${locations}</div>
+              </div>
+              <div class="modal-meta-section">
+                <span class="modal-meta-label">Recoverable Materials</span>
+                <div class="modal-meta-tags">${drops}</div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+
+      const overlay = document.getElementById("modalOverlay");
+      // Force reflow then open
+      void overlay.offsetWidth;
+      overlay.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById("modalOverlay");
+      overlay.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    // Close on Escape key
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    load();
+  </script>
+</body>
 </html>
